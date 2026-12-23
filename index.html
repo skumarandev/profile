@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,8 +17,33 @@
         --muted: #64716b;
         --green: #355d4a;
         --line: rgba(29, 41, 37, 0.14);
+        --page-glow: rgba(216, 224, 204, 0.48);
+        --card: rgba(255, 255, 255, 0.3);
+        --panel: rgba(255, 255, 255, 0.38);
+        --visual-start: #e6e9dc;
+        --visual-middle: #d7dfd0;
+        --visual-end: #cbd6c7;
+        --visual-highlight: rgba(255, 255, 255, 0.75);
+        --visual-caption: rgba(29, 41, 37, 0.65);
         --serif: Georgia, "Times New Roman", serif;
         --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #17211d;
+        --ink: #e8eee9;
+        --muted: #a7b5ad;
+        --green: #a5c8ae;
+        --line: rgba(232, 238, 233, 0.16);
+        --page-glow: rgba(67, 102, 80, 0.22);
+        --card: rgba(255, 255, 255, 0.035);
+        --panel: rgba(255, 255, 255, 0.045);
+        --visual-start: #33463a;
+        --visual-middle: #293a31;
+        --visual-end: #223129;
+        --visual-highlight: rgba(255, 255, 255, 0.06);
+        --visual-caption: rgba(232, 238, 233, 0.72);
       }
 
       *,
@@ -34,7 +59,7 @@
       body {
         margin: 0;
         background:
-          radial-gradient(ellipse at 78% 12%, rgba(216, 224, 204, 0.48), transparent 31rem),
+          radial-gradient(ellipse at 78% 12%, var(--page-glow), transparent 31rem),
           var(--paper);
         color: var(--ink);
         font-family: var(--sans);
@@ -105,6 +130,32 @@
         display: flex;
         align-items: center;
         gap: 27px;
+      }
+
+      .theme-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+
+      .theme-controls button {
+        min-height: 30px;
+        padding: 0 9px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .theme-controls button[aria-pressed="true"] {
+        background: var(--green);
+        color: var(--paper);
       }
 
       .site-nav a {
@@ -215,8 +266,8 @@
         border: 1px solid rgba(53, 93, 74, 0.13);
         border-radius: 48% 48% 5px 5px;
         background:
-          radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, 0.75), transparent 51%),
-          linear-gradient(155deg, #e6e9dc 4%, #d7dfd0 58%, #cbd6c7);
+          radial-gradient(ellipse at 50% 43%, var(--visual-highlight), transparent 51%),
+          linear-gradient(155deg, var(--visual-start) 4%, var(--visual-middle) 58%, var(--visual-end));
       }
 
       .visual::before,
@@ -275,7 +326,7 @@
         left: 24px;
         display: flex;
         justify-content: space-between;
-        color: rgba(29, 41, 37, 0.65);
+        color: var(--visual-caption);
         font-size: 10px;
         font-weight: 650;
         letter-spacing: 0.12em;
@@ -399,7 +450,109 @@
         padding: 18px;
         border: 1px solid var(--line);
         border-radius: 5px;
-        background: rgba(255, 255, 255, 0.3);
+        background: var(--card);
+      }
+
+      .genai-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .genai-card,
+      .project-item {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--card);
+      }
+
+      .genai-card {
+        padding: 18px;
+      }
+
+      .genai-card h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 650;
+        line-height: 1.5;
+      }
+
+      .genai-card p,
+      .genai-card ul,
+      .project-details p,
+      .project-details ul {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .genai-card p {
+        margin: 9px 0 0;
+      }
+
+      .genai-card ul,
+      .project-details ul {
+        display: grid;
+        gap: 7px;
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      .project-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .project-item {
+        padding: 0 18px;
+      }
+
+      .project-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 17px 0;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .project-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .project-item summary::after {
+        color: var(--green);
+        content: "+";
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .project-item[open] summary::after {
+        content: "−";
+      }
+
+      .project-meta {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .project-details {
+        padding: 0 0 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .project-details p {
+        margin: 14px 0 0;
+      }
+
+      .project-details strong {
+        color: var(--ink);
       }
 
       .education-card h3 {
@@ -454,7 +607,7 @@
         padding: 30px 34px;
         border: 1px solid var(--line);
         border-radius: 6px;
-        background: rgba(255, 255, 255, 0.38);
+        background: var(--panel);
       }
 
       .connect-copy p {
@@ -520,6 +673,7 @@
 
         .site-nav {
           flex-wrap: wrap;
+          gap: 12px 17px;
         }
 
         main {
@@ -541,6 +695,10 @@
           grid-template-columns: 1fr;
           gap: 20px;
           margin-top: 58px;
+        }
+
+        .genai-grid {
+          grid-template-columns: 1fr;
         }
 
         .connect {
@@ -566,6 +724,11 @@
           font-size: 12px;
         }
 
+        .theme-controls {
+          flex-basis: 100%;
+          width: max-content;
+        }
+
         .header-link {
           gap: 5px;
         }
@@ -581,7 +744,8 @@
         }
 
         .education-grid,
-        .certification-list {
+        .certification-list,
+        .genai-grid {
           grid-template-columns: 1fr;
         }
 
@@ -622,7 +786,17 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="#profile">Profile</a>
           <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#genai">Gen AI</a>
           <a href="#contact">Contact</a>
+          <div class="theme-controls" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="light" aria-pressed="true">
+              Light
+            </button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">
+              Dark
+            </button>
+          </div>
           <a
             class="header-link"
             href="https://www.linkedin.com/in/kumaranz/"
@@ -727,6 +901,70 @@
 
         <section
           class="profile-section"
+          id="genai"
+          aria-labelledby="genai-title"
+        >
+          <p class="section-label">Generative AI · Payments</p>
+          <div class="profile-content">
+            <h2 id="genai-title">Structuring addresses for SWIFT payments.</h2>
+            <p>
+              A proposed AI-assisted workflow helps Payments Product meet Citi’s ISO 20022
+              requirement for structured beneficiary addresses. It converts
+              legacy address text into standard address fields, reducing the
+              risk of rejected cross-border payment instructions without
+              requiring immediate changes to customer onboarding.
+            </p>
+            <div class="genai-grid">
+              <article class="genai-card">
+                <h3>How it works</h3>
+                <ul>
+                  <li>
+                    A .NET 8 worker in MasterData consumes beneficiary IDs from
+                    Amazon SQS, retrieves existing address records, and sends
+                    batches of 10 to a stateless .NET 8 structurizer API.
+                  </li>
+                  <li>
+                    The API uses AWS Bedrock and configurable prompts with
+                    examples to map address text to ISO 20022 fields such as
+                    street, building, postal code, town, subdivision, and
+                    country.
+                  </li>
+                  <li>
+                    MasterData persists successful results and processing
+                    status; record-level failures are stored without discarding
+                    successful results from the same batch.
+                  </li>
+                </ul>
+              </article>
+              <article class="genai-card">
+                <h3>Reliability and safeguards</h3>
+                <ul>
+                  <li>
+                    Validate requests, flag blank or junk addresses before
+                    model calls, and retry transient Bedrock errors with
+                    backoff; repeatedly failing queue messages go to a
+                    dead-letter queue.
+                  </li>
+                  <li>
+                    Keep address data out of application logs, use encrypted
+                    connections, and configure zero retention for customer
+                    data.
+                  </li>
+                  <li>
+                    Trace work across SQS, MasterData, and the API; monitor
+                    token usage, success rates, and Bedrock latency.
+                  </li>
+                </ul>
+              </article>
+            </div>
+            <p>
+              The Gen AI solution is live and used by various clients
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="profile-section"
           id="experience"
           aria-labelledby="experience-title"
         >
@@ -818,6 +1056,164 @@
 
         <section
           class="profile-section"
+          id="projects"
+          aria-labelledby="projects-title"
+        >
+          <p class="section-label">Projects</p>
+          <div class="profile-content">
+            <h2 id="projects-title">Selected project experience.</h2>
+            <p>
+              Project details and responsibilities are summarized from the
+              provided experience profile. Expand a project to see more.
+            </p>
+            <div class="project-list">
+              <details class="project-item">
+                <summary>
+                  <span>
+                    Walmart SNE Development
+                    <span class="project-meta">April 2015 – Present · Chennai · Team of 30</span>
+                  </span>
+                </summary>
+                <div class="project-details">
+                  <p>
+                    Supported the Store Number Expansion program to extend
+                    store-number capacity across Walmart systems, with
+                    remediation focused on GLS and GDS Regional applications.
+                  </p>
+                  <ul>
+                    <li>Created statements of work and supported project management.</li>
+                    <li>Estimated remediation, integration testing, QA, pilot, and rollout.</li>
+                    <li>Coordinated customer and business stakeholders and reviewed deliverables.</li>
+                    <li>Reported status and joined weekly Walmart stakeholder calls.</li>
+                  </ul>
+                  <p><strong>Technologies:</strong> C#, VB.NET, ASP, Entity Framework, .NET 3.5, C/C++, ESQL C.</p>
+                </div>
+              </details>
+
+              <details class="project-item">
+                <summary>
+                  <span>
+                    Aspire – Weightwatchers .COM Development
+                    <span class="project-meta">April 2014 – March 2015 · Chennai · Team of 40</span>
+                  </span>
+                </summary>
+                <div class="project-details">
+                  <p>
+                    Managed delivery for Weight Watchers web applications,
+                    including subscription signup, content management, a
+                    service-oriented layer, analytics, and a B2B customer
+                    service portal.
+                  </p>
+                  <ul>
+                    <li>Helped establish the delivery center, recruit the team, and set up connectivity.</li>
+                    <li>Managed knowledge transfer, scope, estimates, release planning, budgets, and resources.</li>
+                    <li>Coordinated Cognizant, QA, vendor, and business stakeholders through UAT and delivery.</li>
+                    <li>Prepared statements of work, tracked purchase-order payments, and led status meetings.</li>
+                  </ul>
+                  <p><strong>Technologies:</strong> ASP.NET, C#, VB.NET, Entity Framework, .NET 3.5, MVC, jQuery.</p>
+                </div>
+              </details>
+
+              <details class="project-item">
+                <summary>
+                  <span>
+                    Woolworths – Agile Development
+                    <span class="project-meta">March 2012 – February 2014 · Chennai · Team of 10</span>
+                  </span>
+                </summary>
+                <div class="project-details">
+                  <p>
+                    Led Agile development of mobile-compatible ASP.NET
+                    applications, including business dashboards, user
+                    provisioning, and iServiceDesk for iPhone and iPad.
+                  </p>
+                  <ul>
+                    <li>Ran Scrum ceremonies and coordinated stakeholders on non-functional requirements.</li>
+                    <li>Led estimation, scheduling, development planning, and resource forecasting.</li>
+                    <li>Reviewed performance test scripts and tool compatibility.</li>
+                    <li>Published delivery reports and introduced solution accelerators and best practices.</li>
+                  </ul>
+                  <p><strong>Technologies:</strong> ASP.NET, C#, VB.NET, Entity Framework, .NET 3.5, MVC.</p>
+                </div>
+              </details>
+
+              <details class="project-item">
+                <summary>
+                  <span>
+                    Collective Brands – Retail Operations and Support
+                    <span class="project-meta">August 2009 – February 2012 · Topeka, Kansas · Team of 10–12</span>
+                  </span>
+                </summary>
+                <div class="project-details">
+                  <p>
+                    Supported and enhanced a portfolio of 20 retail
+                    applications, including point of sale, customer
+                    relationship management, accounting, inventory, store
+                    processing, and HR systems for Payless Shoe Source and
+                    related brands.
+                  </p>
+                  <ul>
+                    <li>Gathered enhancement requirements, analyzed impacts, and prepared estimates and design specifications.</li>
+                    <li>Developed, tested, and documented changes; supported integration testing and user acceptance testing.</li>
+                    <li>Led three offshore team members, coordinated knowledge transfer, and shared project metrics.</li>
+                  </ul>
+                  <p><strong>Environment:</strong> Fujitsu POS; MS-DOS, Windows XP/NT/2000; ASP.NET, C#, VB.NET, ASP, VB.</p>
+                </div>
+              </details>
+
+              <details class="project-item">
+                <summary>
+                  <span>
+                    Marathon: FASTAR
+                    <span class="project-meta">August 2007 – July 2009 · Findlay, Ohio · Team of 8</span>
+                  </span>
+                </summary>
+                <div class="project-details">
+                  <p>
+                    Contributed to a hydrocarbon supply-chain management
+                    platform for Marathon, supporting commodity acquisition,
+                    scheduling, accounting, inventory monitoring, and price
+                    risk management.
+                  </p>
+                  <ul>
+                    <li>Gathered business requirements and analyzed impacted application modules.</li>
+                    <li>Estimated enhancements and prepared technical design documents for user approval.</li>
+                    <li>Implemented, tested, and documented changes; supported integration and user acceptance testing.</li>
+                    <li>Coordinated with users on delivery status and requirements.</li>
+                  </ul>
+                  <p><strong>Environment:</strong> Intel Pentium; MS-DOS, Windows XP/NT/2000; ASP.NET, C#, VB.NET, ASP, VB.</p>
+                </div>
+              </details>
+
+              <details class="project-item">
+                <summary>
+                  <span>
+                    ASD Corporate Support
+                    <span class="project-meta">October 2006 – August 2007 · Chennai · Team of 10</span>
+                  </span>
+                </summary>
+                <div class="project-details">
+                  <p>
+                    Supported American Standard’s .NET and Oracle business
+                    applications, including talent and performance management,
+                    employee development planning, project materials
+                    management, treasury guarantees, and US receipts and
+                    disbursements.
+                  </p>
+                  <ul>
+                    <li>Analyzed enhancement requests and production issues across the application portfolio.</li>
+                    <li>Prepared design documents and test cases and suggested productivity improvements.</li>
+                    <li>Contributed to coding, bug fixes, system testing, and unit testing.</li>
+                  </ul>
+                  <p><strong>Technologies:</strong> HTML, JavaScript, ASP.NET, SQL Server, Oracle.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="profile-section"
           id="education"
           aria-labelledby="education-title"
         >
@@ -889,5 +1285,21 @@
         </a>
       </footer>
     </div>
+    <script>
+      const themeButtons = document.querySelectorAll("[data-theme-choice]");
+
+      themeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const theme = button.dataset.themeChoice;
+          document.documentElement.dataset.theme = theme;
+          themeButtons.forEach((themeButton) => {
+            themeButton.setAttribute(
+              "aria-pressed",
+              String(themeButton === button),
+            );
+          });
+        });
+      });
+    </script>
   </body>
 </html>
